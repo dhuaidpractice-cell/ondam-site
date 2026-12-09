@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오시는 길 | 온담 한방찻집</title>
+  <meta name="description" content="온담 한방찻집 오시는 길. 대구 중구 약령길 인근 골목 안쪽, 반월당역 도보 6분. 오전 9시~오후 6시, 매주 월요일 휴무, 건물 옆 주차장 이용 가능.">
+  <meta name="theme-color" content="#F6F0E4">
+  <meta property="og:title" content="오시는 길 | 온담 한방찻집">
+  <meta property="og:description" content="대구 중구 약령길 인근 골목 안쪽, 반월당역 도보 6분">
+  <meta property="og:image" content="tea.jpg">
+  <link rel="icon" href="logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 이 페이지에서만 쓰는 지도·연락 배치 -->
+  <style>
+    .map-frame {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--hanji-deep);
+    }
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 0;
+    }
+    .map-frame figcaption {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+      justify-content: space-between; align-items: center;
+      padding: 0.85rem 1.1rem;
+      background: var(--paper);
+      font-size: 0.92rem; color: var(--ink-soft);
+    }
+    .location-wrap { align-items: start; }
+    .location-info { display: grid; gap: 1rem; }
+    .call-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .phone-number { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
+    @media (max-width: 820px) {
+      .map-frame iframe { aspect-ratio: 1 / 1; }
+      .call-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ===== 머리글 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="온담 한방찻집 홈">
+        <img src="logo.png" alt="" width="40" height="40">
+        <span class="brand-name">온담</span>
+        <span class="brand-sub">한방찻집</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="hamburger" aria-hidden="true"></span>
+        <span class="sr-only">메뉴 열기</span>
+      </label>
+
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="menu.html">메뉴</a></li>
+          <li><a href="location.html" aria-current="page">오시는 길</a></li>
+          <li class="nav-cta"><a href="reserve.html">단체 예약</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== 오시는 길 ===== -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">오시는 길</span>
+          <h1 class="hero-title" id="page-title">약령길 골목 안쪽에서<br><em>기다릴게요</em></h1>
+          <p>대구 약전골목의 골목 끝, 반월당역에서 걸어서 6분이면 닿습니다.</p>
+        </div>
+
+        <div class="hero-grid location-wrap">
+          <!-- 구글 지도 (주소로 검색) -->
+          <figure class="map-frame">
+            <iframe
+              src="https://www.google.com/maps?q=%EB%8C%80%EA%B5%AC%20%EC%A4%91%EA%B5%AC%20%EC%95%BD%EB%A0%B9%EA%B8%B8&hl=ko&z=17&output=embed"
+              title="온담 한방찻집 위치 — 대구 중구 약령길 구글 지도"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+            <figcaption>
+              <span>대구 중구 약령길 인근 골목 안쪽</span>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EA%B5%AC%20%EC%A4%91%EA%B5%AC%20%EC%95%BD%EB%A0%B9%EA%B8%B8"
+                 target="_blank" rel="noopener">구글 지도에서 크게 보기 →</a>
+            </figcaption>
+          </figure>
+
+          <!-- 방문 정보 -->
+          <div class="location-info">
+            <div class="info-item">
+              <h3>주소</h3>
+              <address style="font-style: normal;">
+                <p>대구 중구 약령길 인근 골목 안쪽</p>
+              </address>
+              <p class="sub">반월당역 도보 6분</p>
+            </div>
+            <div class="info-item">
+              <h3>영업시간</h3>
+              <p>오전 9시 ~ 오후 6시</p>
+              <p class="sub">매주 월요일 휴무</p>
+            </div>
+            <div class="info-item">
+              <h3>주차</h3>
+              <p>건물 옆 주차장 이용 가능</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 전화 문의 ===== -->
+    <section class="section section-alt" aria-labelledby="call-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">전화 문의</span>
+          <hr class="divider">
+          <h2 id="call-title">길을 찾기 어려우시면 전화 주세요</h2>
+          <!-- 전화번호를 넣은 뒤 아래 안내 문구도 함께 살려 주세요.
+          <p>휴대폰에서 아래 번호를 누르면 바로 전화가 걸립니다.</p>
+          -->
+        </div>
+
+        <div class="info-item">
+          <h3>전화번호</h3>
+          <!--
+            ⚠ 기획서에 전화번호가 없어 비워 두었습니다.
+            번호가 정해지면 아래 두 곳(href의 숫자, 화면에 보이는 글자)만 바꾸면 됩니다.
+            예) <a class="phone-number" href="tel:053XXXXXXX">053-XXX-XXXX</a>
+          -->
+          <p class="phone-number">전화번호 준비 중</p>
+          <div class="call-actions">
+            <a class="btn btn-outline" href="reserve.html">단체 예약 신청하기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 단체 예약 안내 띠 ===== -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 id="cta-title">모임 자리, 미리 준비해 둘게요</h2>
+            <p>최대 8명까지 예약 가능하며, 방문 1일 전까지 신청할 수 있습니다.</p>
+          </div>
+          <a class="btn" href="reserve.html">단체 예약 신청하기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 바닥글 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="logo.png" alt="" width="44" height="44">
+            <span>온담 한방찻집</span>
+          </div>
+          <p>대구 약전골목의 골목 끝, 따뜻한 쉼표를 건네는 한방찻집</p>
+        </div>
+        <div>
+          <h2>방문 안내</h2>
+          <p>대구 중구 약령길 인근 골목 안쪽</p>
+          <p>오전 9시 ~ 오후 6시 · 매주 월요일 휴무</p>
+          <p>반월당역 도보 6분 · 주차 가능</p>
+        </div>
+        <div>
+          <h2>바로가기</h2>
+          <ul class="footer-links">
+            <li><a href="menu.html">메뉴</a></li>
+            <li><a href="reserve.html">단체 예약</a></li>
+            <li><a href="location.html">오시는 길</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 온담 한방찻집. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

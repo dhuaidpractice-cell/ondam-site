@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>단체 예약 | 온담 한방찻집</title>
+  <meta name="description" content="온담 한방찻집 단체 예약 신청. 최대 8명까지, 방문 날짜와 인원을 남겨 주시면 확인 후 연락드립니다.">
+  <meta name="theme-color" content="#F6F0E4">
+  <meta property="og:title" content="단체 예약 | 온담 한방찻집">
+  <meta property="og:description" content="최대 8명까지, 방문 날짜와 인원을 남겨 주시면 확인 후 연락드립니다.">
+  <meta property="og:image" content="tea.jpg">
+  <link rel="icon" href="logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 이 페이지에서만 쓰는 예약 양식 배치 -->
+  <style>
+    .reserve-form { margin-top: 0; }
+    .reserve-form .quick-fields + .quick-fields,
+    .reserve-form .quick-fields + .field,
+    .reserve-form .field + .btn,
+    .reserve-form .field + .consent { margin-top: 1rem; }
+    .reserve-form .btn { margin-top: 1.25rem; }
+    .required { color: var(--jujube); margin-left: 0.15em; }
+    .field .error { font-size: 0.85rem; color: var(--jujube); font-weight: 700; min-height: 0; }
+    .field .error:empty { display: none; }
+    .field [aria-invalid="true"] { border-color: var(--jujube); }
+    .consent { font-size: 0.9rem; color: var(--ink-soft); margin: 1rem 0 0; }
+    .form-status {
+      margin-top: 1rem; padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+    }
+    .form-status:empty { display: none; }
+    .form-status.is-success { background: #EAF2E3; color: #2F5320; border: 1px solid #BCD3A8; }
+    .form-status.is-error   { background: rgba(142, 47, 42, 0.08); color: var(--jujube-dark); border: 1px solid rgba(142, 47, 42, 0.3); }
+    .reserve-form .quick-fields { align-items: start; }
+    .reserve-wrap { align-items: start; }
+    .reserve-side { display: grid; gap: 1rem; align-content: start; }
+    @media (max-width: 560px) {
+      .reserve-form .quick-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ===== 머리글 ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="온담 한방찻집 홈">
+        <img src="logo.png" alt="" width="40" height="40">
+        <span class="brand-name">온담</span>
+        <span class="brand-sub">한방찻집</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="hamburger" aria-hidden="true"></span>
+        <span class="sr-only">메뉴 열기</span>
+      </label>
+
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="menu.html">메뉴</a></li>
+          <li><a href="location.html">오시는 길</a></li>
+          <li class="nav-cta"><a href="reserve.html" aria-current="page">단체 예약</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">단체 예약</span>
+          <h1 class="hero-title" id="page-title">모임 자리,<br><em>미리 준비해 둘게요</em></h1>
+          <p>
+            최대 8명까지 예약 가능하며, 방문 1일 전까지 신청할 수 있습니다.
+            아래 칸을 채워 신청해 주시면 확인 후 남겨 주신 연락처로 연락드립니다.
+          </p>
+        </div>
+
+        <div class="hero-grid reserve-wrap">
+          <!-- ===== 예약 신청 양식 ===== -->
+          <form class="quick-reserve reserve-form" id="reserve-form" novalidate aria-labelledby="form-title">
+            <h2 id="form-title">단체 예약 신청</h2>
+            <p class="hint"><span class="required" aria-hidden="true">*</span> 표시는 꼭 채워 주세요.</p>
+
+            <div class="quick-fields">
+              <div class="field">
+                <label for="name">예약자 성함<span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" maxlength="30"
+                       required aria-describedby="name-error">
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="phone">연락처<span class="required" aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+                       placeholder="010-1234-5678" maxlength="20"
+                       required aria-describedby="phone-help phone-error">
+                <p class="help" id="phone-help">예약 확인 연락을 드릴 번호입니다.</p>
+                <p class="error" id="phone-error"></p>
+              </div>
+            </div>
+
+            <div class="quick-fields">
+              <div class="field">
+                <label for="visit_date">방문 날짜<span class="required" aria-hidden="true">*</span></label>
+                <input type="date" id="visit_date" name="visit_date"
+                       required aria-describedby="date-help date-error">
+                <p class="help" id="date-help">방문 1일 전까지 신청 가능 · 매주 월요일 휴무</p>
+                <p class="error" id="date-error"></p>
+              </div>
+              <div class="field">
+                <label for="people">인원<span class="required" aria-hidden="true">*</span></label>
+                <select id="people" name="people" required aria-describedby="people-help people-error">
+                  <option value="">선택해 주세요</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                  <option value="5">5명</option>
+                  <option value="6">6명</option>
+                  <option value="7">7명</option>
+                  <option value="8">8명</option>
+                </select>
+                <p class="help" id="people-help">최대 8명까지 예약 가능</p>
+                <p class="error" id="people-error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">남기는 말 <span class="help">(선택)</span></label>
+              <textarea id="message" name="message" maxlength="500"
+                        placeholder="도착 예정 시간, 모임 성격 등 미리 알려 주실 내용을 적어 주세요."
+                        aria-describedby="message-help"></textarea>
+              <p class="help" id="message-help">500자까지 적을 수 있습니다.</p>
+            </div>
+
+            <p class="consent">
+              남겨 주신 성함과 연락처는 예약 확인 연락에만 사용합니다.
+            </p>
+
+            <button type="submit" class="btn btn-primary btn-block">단체 예약 신청하기</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- ===== 예약 안내 ===== -->
+          <aside class="reserve-side" aria-label="예약 안내">
+            <div class="info-item">
+              <h3>예약 조건</h3>
+              <p>최대 8명까지 예약 가능</p>
+              <p class="sub">방문 1일 전까지 신청해 주세요.</p>
+            </div>
+            <div class="info-item">
+              <h3>영업시간</h3>
+              <p>오전 9시 ~ 오후 6시</p>
+              <p class="sub">매주 월요일 휴무</p>
+            </div>
+            <div class="info-item">
+              <h3>예약 확정</h3>
+              <p>신청 후 확인 연락을 드리면 예약이 확정됩니다.</p>
+              <p class="sub"><a href="location.html">오시는 길 보기 →</a></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 바닥글 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="logo.png" alt="" width="44" height="44">
+            <span>온담 한방찻집</span>
+          </div>
+          <p>대구 약전골목의 골목 끝, 따뜻한 쉼표를 건네는 한방찻집</p>
+        </div>
+        <div>
+          <h2>방문 안내</h2>
+          <p>대구 중구 약령길 인근 골목 안쪽</p>
+          <p>오전 9시 ~ 오후 6시 · 매주 월요일 휴무</p>
+          <p>반월당역 도보 6분 · 주차 가능</p>
+        </div>
+        <div>
+          <h2>바로가기</h2>
+          <ul class="footer-links">
+            <li><a href="menu.html">메뉴</a></li>
+            <li><a href="reserve.html">단체 예약</a></li>
+            <li><a href="location.html">오시는 길</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 온담 한방찻집. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 검색엔진에 나오지 않게 -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>관리자 | 온담 한방찻집</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 이 페이지에서만 쓰는 관리자 화면 배치 -->
+  <style>
+    [hidden] { display: none !important; }   /* .btn 등의 display 가 hidden 을 덮지 않게 */
+    .admin-header .header-inner { min-height: 60px; }
+    .admin-badge {
+      font-size: 0.8rem; font-weight: 700; color: var(--jujube);
+      background: rgba(142, 47, 42, 0.08);
+      border-radius: 999px; padding: 0.15rem 0.65rem; margin-left: 0.4rem;
+    }
+    .admin-main { padding-block: clamp(2rem, 5vw, 3.5rem) var(--section); }
+
+    .login-box { max-width: 420px; margin-inline: auto; }
+    .login-box .field + .field { margin-top: 1rem; }
+    .login-box .btn { margin-top: 1.25rem; }
+
+    .form-status {
+      margin-top: 1rem; padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm); font-weight: 700;
+    }
+    .form-status:empty { display: none; }
+    .form-status.is-error { background: rgba(142, 47, 42, 0.08); color: var(--jujube-dark); border: 1px solid rgba(142, 47, 42, 0.3); }
+    .form-status.is-info  { background: var(--paper); color: var(--ink-soft); border: 1px solid var(--line); }
+
+    .list-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1rem;
+      justify-content: space-between; align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .list-toolbar h1 { font-size: clamp(1.5rem, 3.6vw, 2rem); margin: 0; }
+    .list-meta { color: var(--ink-soft); font-size: 0.92rem; margin: 0.25rem 0 0; }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .toolbar-actions .btn { min-height: 44px; padding: 0.55rem 1.1rem; }
+    .toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; cursor: pointer; }
+    .toggle input { width: 18px; height: 18px; accent-color: var(--jujube); }
+
+    .table-wrap {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+    .res-table th, .res-table td {
+      text-align: left; vertical-align: top;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .res-table th {
+      background: var(--hanji-deep);
+      font-size: 0.88rem; white-space: nowrap;
+    }
+    .res-table tbody tr:last-child td { border-bottom: 0; }
+    .res-table .nowrap { white-space: nowrap; }
+    .res-table .msg { min-width: 10em; white-space: pre-wrap; color: var(--ink-soft); }
+    .res-table th, .res-table td { padding-inline: 0.85rem; }
+    .res-table .past td { opacity: 0.55; }
+    .tag-new {
+      display: inline-block; margin-left: 0.35rem;
+      font-size: 0.72rem; font-weight: 700; color: #fff;
+      background: var(--jujube); border-radius: 999px; padding: 0 0.5rem;
+    }
+    .empty { padding: 2.5rem 1rem; text-align: center; color: var(--ink-soft); }
+
+    /* 휴대폰: 표를 카드처럼 */
+    @media (max-width: 720px) {
+      .res-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .res-table, .res-table tbody, .res-table tr, .res-table td { display: block; width: 100%; }
+      .res-table tr { padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
+      .res-table tbody tr:last-child { border-bottom: 0; }
+      .res-table td { border: 0; padding: 0.2rem 0; display: flex; gap: 0.75rem; }
+      .res-table td::before {
+        content: attr(data-label);
+        flex: none; width: 5.5em;
+        font-size: 0.85rem; font-weight: 700; color: var(--ink-soft);
+      }
+      .res-table .msg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 손님용 메뉴 탭은 넣지 않았습니다 -->
+  <header class="site-header admin-header">
+    <div class="container header-inner">
+      <span class="brand">
+        <img src="logo.png" alt="" width="40" height="40">
+        <span class="brand-name">온담</span>
+        <span class="admin-badge">관리자</span>
+      </span>
+      <button type="button" class="btn btn-outline" id="logout-btn" hidden>로그아웃</button>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main">
+    <div class="container">
+      <noscript>
+        <p class="form-status is-error">이 페이지는 자바스크립트를 켜야 사용할 수 있습니다.</p>
+      </noscript>
+
+      <!-- ===== 로그인 ===== -->
+      <section id="login-view" class="login-box" aria-labelledby="login-title" hidden>
+        <form class="quick-reserve" id="login-form" novalidate>
+          <h1 id="login-title" style="font-size: 1.5rem;">사장님 로그인</h1>
+          <p class="hint">예약 명단은 로그인한 관리자만 볼 수 있습니다.</p>
+
+          <div class="field">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">비밀번호</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">로그인</button>
+          <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ===== 예약 명단 ===== -->
+      <section id="list-view" aria-labelledby="list-title" hidden>
+        <div class="list-toolbar">
+          <div>
+            <h1 id="list-title">단체 예약 명단</h1>
+            <p class="list-meta" id="list-meta" aria-live="polite"></p>
+          </div>
+          <div class="toolbar-actions">
+            <label class="toggle">
+              <input type="checkbox" id="upcoming-only">
+              다가오는 방문만 보기
+            </label>
+            <button type="button" class="btn btn-primary" id="refresh-btn">새로고침</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="res-table">
+            <caption class="sr-only">신청 시각 최신순 단체 예약 명단</caption>
+            <thead>
+              <tr>
+                <th scope="col">신청 시각</th>
+                <th scope="col">방문 날짜</th>
+                <th scope="col">인원</th>
+                <th scope="col">예약자</th>
+                <th scope="col">연락처</th>
+                <th scope="col">남기는 말</th>
+              </tr>
+            </thead>
+            <tbody id="res-body"></tbody>
+          </table>
+        </div>
+        <p class="form-status" id="list-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- 설정이 비어 있을 때 -->
+      <p class="form-status is-error" id="config-status" hidden></p>
+    </div>
+  </main>
+
+  <!-- script.js: Supabase 주소·공개 키를 함께 씁니다 (예약 페이지와 같은 설정) -->
+  <script src="script.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
