@@ -11,8 +11,8 @@
    ⚠ secret key, service_role 키는 절대 여기에 넣지 마세요.
      이 파일은 누구나 볼 수 있습니다.
    ---------------------------------------- */
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://hzwruzqqgmkgaqcaohlq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_r_xwPYtv_3pafDA4RJG8qQ_WILYv5Ls";
 
 const MAX_PEOPLE = 8;
 const MIN_PEOPLE = 2;
